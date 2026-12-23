@@ -31,6 +31,16 @@ jobs:
           PYTHONPATH: .
         run: pytest -v
 
+      - name: Generate Gold Parquet files for Power BI Desktop
+        run: python data_engine/generate_controlling_data.py
+
+      - name: Upload Gold Parquet dataset as downloadable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: controlling-gold-parquet
+          path: data/gold/*.parquet
+          retention-days: 7
+
   semantic-model-bpa:
     runs-on: windows-latest
     needs: data-contracts-and-lint
