@@ -41,7 +41,8 @@ jobs:
       - name: Download Tabular Editor 2 Portable
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri "https://github.com" -OutFile "TE2.zip"
+          $url = "https://github.com"
+          Invoke-WebRequest -Uri $url -OutFile "TE2.zip"
           Expand-Archive "TE2.zip" -DestinationPath "./TE2"
 
       - name: Validate TMDL Semantic Model (when present)
