@@ -27,6 +27,8 @@ jobs:
         run: ruff check .
 
       - name: Execute DuckDB data contract tests
+        env:
+          PYTHONPATH: .
         run: pytest -v
 
   semantic-model-bpa:
