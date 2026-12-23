@@ -60,10 +60,10 @@ def build_controlling_dataset(output_dir: Path = OUTPUT_DIR) -> None:
             SELECT
                 CAST(strftime(d, '%Y%m%d') AS INTEGER) AS date_key,
                 curr.currency_code,
-                ROUND(
-                    curr.base_rate + 0.08 * SIN(EXTRACT(DOY FROM d) / 30.0),
-                    4
-                ) AS pln_exchange_rate
+                CASE
+                    WHEN curr.currency_code = 'PLN' THEN 1.0000
+                    ELSE ROUND(curr.base_rate + 0.08 * SIN(EXTRACT(DOY FROM d) / 30.0), 4)
+                END AS pln_exchange_rate
             FROM generate_series(DATE '2024-01-01', DATE '2026-12-31', INTERVAL 1 DAY) AS t(d)
             CROSS JOIN (VALUES
                 ('PLN', 1.0000),
@@ -72,6 +72,7 @@ def build_controlling_dataset(output_dir: Path = OUTPUT_DIR) -> None:
             ) AS curr(currency_code, base_rate)
         ) TO '{output_dir / "fact_fx_rates.parquet"}' (FORMAT PARQUET);
     """)
+
 
     # 5. Fact: Actuals (Daily grain, transactional currency, 50,000 ledger entries)
     con.execute(f"""
