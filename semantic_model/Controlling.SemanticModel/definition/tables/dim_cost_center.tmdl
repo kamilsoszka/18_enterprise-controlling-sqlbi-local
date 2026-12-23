@@ -1,0 +1,45 @@
+table dim_cost_center
+	lineageTag: 030286ba-5f7f-470c-86f3-670ad6256311
+
+	column cost_center_key
+		dataType: string
+		lineageTag: 248bcf62-d997-4468-a435-ba041fe9305a
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_name
+		dataType: string
+		lineageTag: a12af0af-1cbc-4417-9472-904ec03d5196
+		summarizeBy: none
+		sourceColumn: cost_center_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column division
+		dataType: string
+		lineageTag: f3f9c468-7dde-482b-b726-ffe2463b3a20
+		summarizeBy: none
+		sourceColumn: division
+
+		annotation SummarizationSetBy = Automatic
+
+	column executive_owner
+		dataType: string
+		lineageTag: 0ad01c41-33ff-400b-9f9f-ff253e2f8763
+		summarizeBy: none
+		sourceColumn: executive_owner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cost_center = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\dim_cost_center.parquet")) in Source
+				
+				in
+				  #"Drill down"
+

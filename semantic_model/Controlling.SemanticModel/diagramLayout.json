@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 393.23141540475405,
+            "y": 181.1954948396118
+          },
+          "nodeIndex": "dim_account",
+          "nodeLineageTag": "8af2ac29-856d-4650-9fe6-4211fdffc5e8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 433.49341176708117
+          },
+          "nodeIndex": "dim_cost_center",
+          "nodeLineageTag": "030286ba-5f7f-470c-86f3-670ad6256311",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 368.97583891598293,
+            "y": 939.66205465038229
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "1c1da620-d446-4311-85f9-5f6fd3ab75e7",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 210.86261748857112,
+            "y": 664.72492991967215
+          },
+          "nodeIndex": "fact_actuals",
+          "nodeLineageTag": "967c54db-8203-42bc-9d6f-5f386df99ed8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 224.43826228610263,
+            "y": -50
+          },
+          "nodeIndex": "fact_budget",
+          "nodeLineageTag": "7aeab37d-3f2d-49a5-b254-d44569156e7c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 362.29184761398028,
+            "y": 458.25669722159557
+          },
+          "nodeIndex": "fact_fx_rates",
+          "nodeLineageTag": "991cf4fc-2716-44e7-b138-ccaf7d8488e4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 43.035641479372813,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

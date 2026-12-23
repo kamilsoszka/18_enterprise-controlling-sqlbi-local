@@ -1,0 +1,65 @@
+table fact_actuals
+	lineageTag: 967c54db-8203-42bc-9d6f-5f386df99ed8
+
+	column ledger_entry_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 061023da-355d-4ade-9b85-abc56008b6ef
+		summarizeBy: sum
+		sourceColumn: ledger_entry_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ef6ebdf5-2df8-4f3d-acd9-543a447e3035
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: string
+		lineageTag: a51608dc-d44d-4957-8d26-a42e59c973cd
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_key
+		dataType: string
+		lineageTag: d88de83d-7ed5-48ac-9730-194bc0bd7635
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: 1b573189-4600-465d-9301-82c960553e20
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_local
+		dataType: double
+		lineageTag: 8a3f5de7-7f4f-43e4-817d-9ad41c17736f
+		summarizeBy: sum
+		sourceColumn: amount_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_actuals = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\fact_actuals.parquet")) in Source
+				
+				in
+				  #"Drill down"
+

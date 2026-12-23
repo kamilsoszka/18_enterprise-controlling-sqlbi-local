@@ -1,0 +1,75 @@
+table _Measures
+	lineageTag: 11111111-2222-3333-4444-555555555555
+
+	measure 'Actuals PLN (Unsigned)' =
+			SUMX (
+			    fact_actuals,
+			    VAR CurrentCurrency = fact_actuals[currency_code]
+			    VAR CurrentDateKey = fact_actuals[date_key]
+			    VAR FxRate =
+			        LOOKUPVALUE (
+			            fact_fx_rates[pln_exchange_rate],
+			            fact_fx_rates[currency_code], CurrentCurrency,
+			            fact_fx_rates[date_key], CurrentDateKey
+			        )
+			    RETURN
+			        fact_actuals[amount_local] * FxRate
+			)
+		formatString: #,##0.00 "PLN"
+		displayFolder: 01. Actuals & FX
+		lineageTag: 11111111-2222-3333-4444-555555555501
+
+	measure 'Actuals P&L (PLN)' =
+			SUMX (
+			    VALUES ( dim_account[account_key] ),
+			    [Actuals PLN (Unsigned)] * SELECTEDVALUE ( dim_account[sign_multiplier], 1 )
+			)
+		formatString: #,##0.00 "PLN";-#,##0.00 "PLN";0.00 "PLN"
+		displayFolder: 01. Actuals & FX
+		lineageTag: 11111111-2222-3333-4444-555555555502
+
+	measure 'Budget PLN (Unsigned)' =
+			VAR SelectedMonthKeys =
+			    SELECTCOLUMNS (
+			        VALUES ( dim_date[month_start_date] ),
+			        "MonthKey", YEAR ( dim_date[month_start_date] ) * 10000 + MONTH ( dim_date[month_start_date] ) * 100 + 1
+			    )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_budget[budget_amount_pln] ),
+			        TREATAS ( SelectedMonthKeys, fact_budget[month_start_date_key] )
+			    )
+		formatString: #,##0.00 "PLN"
+		displayFolder: 02. Budget & Mixed Granularity
+		lineageTag: 11111111-2222-3333-4444-555555555503
+
+	measure 'Budget P&L (PLN)' =
+			SUMX (
+			    VALUES ( dim_account[account_key] ),
+			    [Budget PLN (Unsigned)] * SELECTEDVALUE ( dim_account[sign_multiplier], 1 )
+			)
+		formatString: #,##0.00 "PLN";-#,##0.00 "PLN";0.00 "PLN"
+		displayFolder: 02. Budget & Mixed Granularity
+		lineageTag: 11111111-2222-3333-4444-555555555504
+
+	measure 'Budget Variance (PLN)' = [Actuals P&L (PLN)] - [Budget P&L (PLN)]
+		formatString: +#,##0.00 "PLN";-#,##0.00 "PLN";0.00 "PLN"
+		displayFolder: 03. Variance & KPIs
+		lineageTag: 11111111-2222-3333-4444-555555555505
+
+	measure 'Budget Variance %' = DIVIDE ( [Budget Variance (PLN)], ABS ( [Budget P&L (PLN)] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03. Variance & KPIs
+		lineageTag: 11111111-2222-3333-4444-555555555506
+
+	column Value
+		isHidden
+		lineageTag: 11111111-2222-3333-4444-555555555500
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { BLANK() }
+

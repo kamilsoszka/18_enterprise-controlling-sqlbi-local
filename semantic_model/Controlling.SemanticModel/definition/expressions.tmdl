@@ -1,0 +1,7 @@
+expression controlling-gold-parquet =
+		let
+		  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet")
+		in
+		  Source
+	lineageTag: 2298ef70-5b8e-420b-a2de-27e7d66e89ba
+

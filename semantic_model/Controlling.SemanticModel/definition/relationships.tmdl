@@ -1,0 +1,34 @@
+relationship a0dd20c3-e59e-4f16-b621-7b3958692fce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.full_date
+	toColumn: LocalDateTable_362ee649-9902-4bbb-af16-325e787943e9.Date
+
+relationship 4637c211-4873-4ed5-82af-78ac5d208b06
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.month_start_date
+	toColumn: LocalDateTable_f9fae392-d9ed-4908-8e74-f53cc00ae91f.Date
+
+relationship AutoDetected_0ce23049-1a08-49de-83c3-934603c80859
+	fromColumn: fact_actuals.account_key
+	toColumn: dim_account.account_key
+
+relationship AutoDetected_bc88d1ad-dfa0-4139-a6a6-888bc2350e53
+	fromColumn: fact_budget.account_key
+	toColumn: dim_account.account_key
+
+relationship AutoDetected_93d89be8-024a-4e21-822e-ec4a964a8d71
+	fromColumn: fact_actuals.cost_center_key
+	toColumn: dim_cost_center.cost_center_key
+
+relationship AutoDetected_610161f2-f0c6-4bc3-9f44-695d729ba1d1
+	fromColumn: fact_budget.cost_center_key
+	toColumn: dim_cost_center.cost_center_key
+
+relationship AutoDetected_d2665de3-9c10-4eac-8ccc-42f761f73307
+	fromColumn: fact_actuals.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_6194c98a-915b-417e-88b4-689d4ad3bd28
+	fromColumn: fact_fx_rates.date_key
+	toColumn: dim_date.date_key
+

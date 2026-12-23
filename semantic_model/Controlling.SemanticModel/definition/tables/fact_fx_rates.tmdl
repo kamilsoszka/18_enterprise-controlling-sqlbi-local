@@ -1,0 +1,40 @@
+table fact_fx_rates
+	lineageTag: 991cf4fc-2716-44e7-b138-ccaf7d8488e4
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 713cb6a6-a12a-4dfa-862b-6635bfe76015
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: ba7d146e-37ce-42fb-b7b0-ab7985aa334b
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column pln_exchange_rate
+		dataType: double
+		lineageTag: e2e53d6f-400b-41a5-b767-aa5a5769effa
+		summarizeBy: sum
+		sourceColumn: pln_exchange_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_fx_rates = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\fact_fx_rates.parquet")) in Source
+				
+				in
+				  #"Drill down"
+

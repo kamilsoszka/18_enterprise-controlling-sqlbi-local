@@ -1,0 +1,97 @@
+table dim_date
+	lineageTag: 1c1da620-d446-4311-85f9-5f6fd3ab75e7
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ac77d6f-0570-4dbe-a6a0-2af275b1f7ca
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4422f7cc-8ae6-44bc-b79a-26e67b3ef297
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: a0dd20c3-e59e-4f16-b621-7b3958692fce
+			defaultHierarchy: LocalDateTable_362ee649-9902-4bbb-af16-325e787943e9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: f535c9ad-162f-4ee7-b9bb-dd97a4845faf
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 265e5cfc-4b6a-47fd-ad98-19a482b015c8
+		summarizeBy: sum
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 35d37c18-4747-483f-bd95-6dc42f6b9648
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: cd63195b-0d43-4d48-a1a1-009abd9d3128
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f35b83d-a1d8-44d6-8723-a47636e3375c
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		variation Variation
+			isDefault
+			relationship: 4637c211-4873-4ed5-82af-78ac5d208b06
+			defaultHierarchy: LocalDateTable_f9fae392-d9ed-4908-8e74-f53cc00ae91f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_year_label
+		dataType: string
+		lineageTag: d1a916e1-da7b-49a4-b77d-3f3e563bd067
+		summarizeBy: none
+		sourceColumn: month_year_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\dim_date.parquet")) in Source
+				
+				in
+				  #"Drill down"
+

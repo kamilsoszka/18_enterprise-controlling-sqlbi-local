@@ -1,0 +1,48 @@
+table fact_budget
+	lineageTag: 7aeab37d-3f2d-49a5-b254-d44569156e7c
+
+	column month_start_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 84bfae88-22d6-45e9-872e-25306985a430
+		summarizeBy: sum
+		sourceColumn: month_start_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: string
+		lineageTag: 4c347079-ae43-4fbb-8484-6c1cf6b6bbb6
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_key
+		dataType: string
+		lineageTag: 3981b6e2-50bb-46ef-a6a4-1b810b403fc0
+		summarizeBy: none
+		sourceColumn: cost_center_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_amount_pln
+		dataType: double
+		lineageTag: 5b6f3527-8d1f-418c-9085-944f245c4f10
+		summarizeBy: sum
+		sourceColumn: budget_amount_pln
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_budget = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\fact_budget.parquet")) in Source
+				
+				in
+				  #"Drill down"
+

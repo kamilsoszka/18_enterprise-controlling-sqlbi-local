@@ -1,0 +1,63 @@
+table dim_account
+	lineageTag: 8af2ac29-856d-4650-9fe6-4211fdffc5e8
+
+	column account_key
+		dataType: string
+		lineageTag: 74a72f03-ca4c-4bd5-8ac1-a6a9b92e2f28
+		summarizeBy: none
+		sourceColumn: account_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_name
+		dataType: string
+		lineageTag: 4da08a29-1e22-4c9d-ad6c-5a434938a262
+		summarizeBy: none
+		sourceColumn: account_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_group
+		dataType: string
+		lineageTag: 8058c4bf-d9d3-4a5a-bbb6-910b6f786745
+		summarizeBy: none
+		sourceColumn: account_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column pnl_subtotal
+		dataType: string
+		lineageTag: c6916da9-b9ed-4a3d-8168-fe62b23d84cd
+		summarizeBy: none
+		sourceColumn: pnl_subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+	column sign_multiplier
+		dataType: int64
+		formatString: 0
+		lineageTag: ca2e498b-1fc6-4bb3-8b3b-013289a26f10
+		summarizeBy: sum
+		sourceColumn: sign_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b16634f-7387-4890-b65a-49573e7802bd
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\kamil\Downloads\controlling-gold-parquet"),
+				  #"Drill down" = let Source = Parquet.Document(File.Contents("C:\Users\kamil\Downloads\controlling-gold-parquet\dim_account.parquet")) in Source
+				
+				in
+				  #"Drill down"
+
